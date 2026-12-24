@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TaskSprout – Grow your garden</title>
+    <meta
+      name="description"
+      content="TaskSprout is a task manager that grows a garden as you get things done."
+    />
+    <meta name="theme-color" content="#24584a" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="TaskSprout – Grow your garden" />
+    <meta
+      property="og:description"
+      content="A task manager that grows a garden as you get things done."
+    />
+    <meta property="og:url" content="https://tasksprout-xi.vercel.app/" />
+    <meta property="og:image" content="https://tasksprout-xi.vercel.app/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="TaskSprout logo next to a garden of plants" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🌿%3C/text%3E%3C/svg%3E"
+    />
+  </head>
+  <body>
+    <div class="page">
+      <header class="header">
+        <div class="logo">🌿 TaskSprout</div>
+        <div class="greeting">
+          <h1 id="greeting">Good morning!</h1>
+          <p>Grow your garden</p>
+        </div>
+        <button
+          id="sound"
+          class="sound"
+          type="button"
+          aria-label="Toggle sound"
+          aria-pressed="true"
+        >
+          🔊
+        </button>
+        <button
+          id="music"
+          class="music"
+          type="button"
+          aria-label="Lofi music"
+          aria-expanded="false"
+          title="Lofi music"
+        >
+          🎵
+        </button>
+        <button id="avatar" class="avatar" type="button" aria-label="Change your name">☺</button>
+      </header>
+
+      <main class="content">
+        <!-- Task counters -->
+        <section id="stats" class="stats" aria-label="Task summary">
+          <p>Stats will appear here.</p>
+        </section>
+
+        <!-- Garden: one plant per pending task -->
+        <section class="card garden">
+          <h2>Your garden</h2>
+          <p>Every task is a plant</p>
+          <select id="gardenFilter" aria-label="Garden category">
+            <option>All</option>
+            <option>Work</option>
+            <option>Study</option>
+            <option>Personal</option>
+            <option>Health</option>
+            <option>Finance</option>
+          </select>
+          <div class="scene">
+            <svg class="hills" viewBox="0 0 800 300" preserveAspectRatio="none" aria-hidden="true">
+              <path d="M0 150Q110 70 250 120T520 100T800 130V300H0z" fill="#e3efe9" />
+              <path d="M0 200Q150 130 330 175T800 160V300H0z" fill="#d6e8de" />
+            </svg>
+            <div class="ground"></div>
+            <svg class="ghost left" viewBox="0 0 60 80" aria-hidden="true">
+              <path d="M30 80V28" stroke="#c4dccf" stroke-width="3" />
+              <path
+                d="M30 56C10 58 4 44 4 32c16 0 26 8 26 24zM30 44C30 26 42 18 56 18c0 16-10 26-26 26z"
+                fill="#c4dccf"
+              />
+            </svg>
+            <svg class="ghost right" viewBox="0 0 60 80" aria-hidden="true">
+              <path d="M30 80V28" stroke="#c4dccf" stroke-width="3" />
+              <path
+                d="M30 56C10 58 4 44 4 32c16 0 26 8 26 24zM30 44C30 26 42 18 56 18c0 16-10 26-26 26z"
+                fill="#c4dccf"
+              />
+            </svg>
+            <svg class="tuft one" viewBox="0 0 28 22" aria-hidden="true">
+              <path
+                d="M2 22Q4 10 0 2Q12 8 12 22zM11 22Q16 8 13 0Q25 6 22 22zM20 22Q26 12 28 6Q28 16 28 22z"
+                fill="#a9cdb8"
+              />
+            </svg>
+            <svg class="tuft two" viewBox="0 0 28 22" aria-hidden="true">
+              <path
+                d="M2 22Q4 10 0 2Q12 8 12 22zM11 22Q16 8 13 0Q25 6 22 22zM20 22Q26 12 28 6Q28 16 28 22z"
+                fill="#a9cdb8"
+              />
+            </svg>
+            <div id="garden"></div>
+          </div>
+        </section>
+
+        <!-- Task list with filters and search -->
+        <section class="card tasks">
+          <h2>My tasks</h2>
+          <nav id="filters" aria-label="Filter tasks">
+            <button type="button" data-filter="All" class="active">All</button>
+            <button type="button" data-filter="Active">Active</button>
+            <button type="button" data-filter="Completed">Completed</button>
+            <button type="button" data-filter="Overdue">Overdue</button>
+          </nav>
+          <input id="search" type="search" placeholder="Search..." aria-label="Search tasks" />
+          <ul id="list">
+            <li>Your tasks will appear here.</li>
+          </ul>
+        </section>
+      </main>
+
+      <!-- Weekly progress sidebar -->
+      <aside id="progress" class="card progress">
+        <h2>Your weekly progress</h2>
+        <p>Your progress will appear here.</p>
+      </aside>
+
+      <button id="add" class="fab" type="button">+ Plant task</button>
+    </div>
+    <!-- Icons reused across the modal -->
+    <svg style="display: none">
+      <symbol id="leaf" viewBox="0 0 24 24">
+        <path
+          fill="currentColor"
+          d="M11 21c0-6-2-9-8-10 0 6 3 9 8 10zm1-6c0-8 4-12 10-12 0 8-4 12-10 12z"
+        />
+        <path d="M11.5 21v-7" stroke="currentColor" stroke-width="2" />
+      </symbol>
+      <symbol id="grid" viewBox="0 0 24 24">
+        <path fill="currentColor" d="M3 3h8v8H3zm10 0h8v8h-8zM3 13h8v8H3zm10 0h8v8h-8z" />
+      </symbol>
+      <symbol id="calendar" viewBox="0 0 24 24">
+        <path
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          d="M4 5h16v16H4zM4 10h16M8 2v5M16 2v5"
+        />
+      </symbol>
+      <symbol id="note" viewBox="0 0 24 24">
+        <path fill="none" stroke="currentColor" stroke-width="2" d="M5 3h9l5 5v13H5zM14 3v5h5" />
+      </symbol>
+    </svg>
+
+    <dialog id="taskDialog">
+      <form id="taskForm" method="dialog">
+        <header class="modal-header">
+          <svg class="icon brand"><use href="#leaf" /></svg>
+          <h2 id="formTitle">Plant a Task</h2>
+          <button type="button" id="cancel" aria-label="Close">✕</button>
+        </header>
+
+        <input
+          name="title"
+          required
+          autofocus
+          maxlength="80"
+          pattern=".*\S.*"
+          aria-label="Task title"
+          placeholder="What do you want to do?"
+        />
+
+        <div class="modal-row">
+          <label>
+            <span
+              ><svg class="icon"><use href="#grid" /></svg> Category</span
+            >
+            <span class="category-field"><select name="category"></select></span>
+          </label>
+          <label>
+            <span
+              ><svg class="icon"><use href="#calendar" /></svg> Due Date <em>(optional)</em></span
+            >
+            <span class="date-field empty"><input name="due" type="date" /></span>
+          </label>
+        </div>
+
+        <label>
+          <span
+            ><svg class="icon"><use href="#note" /></svg> Notes <em>(optional)</em></span
+          >
+          <textarea
+            name="notes"
+            rows="3"
+            maxlength="300"
+            placeholder="Add more details..."
+          ></textarea>
+        </label>
+
+        <button type="submit" class="primary submit">
+          <svg class="icon"><use href="#leaf" /></svg> <span id="submitLabel">Plant Task</span>
+        </button>
+
+        <svg class="decor left"><use href="#leaf" /></svg>
+        <svg class="decor right"><use href="#leaf" /></svg>
+      </form>
+    </dialog>
+
+    <!-- Music player -->
+    <aside id="musicDock" class="music-dock" hidden aria-label="Lofi music player">
+      <div class="music-head">
+        <strong>🎧 Lofi radio</strong>
+        <button type="button" id="musicClose" aria-label="Close and pause music">✕</button>
+      </div>
+      <div class="music-video">
+        <div id="musicPlayer"></div>
+        <div id="musicLoading" class="music-loading" role="status">
+          <span class="spinner" aria-hidden="true"></span>
+          <span>Loading music...</span>
+        </div>
+      </div>
+      <div class="music-controls">
+        <button type="button" id="musicToggle" aria-label="Play music">▶</button>
+        <button type="button" id="musicNext" aria-label="Next source">⏭</button>
+        <span id="musicStatus" role="status">Press play to start</span>
+      </div>
+    </aside>
+
+    <!-- Undo message -->
+    <div id="toast" class="toast" role="status" hidden>
+      <span>Task deleted</span>
+      <button type="button" id="undo">Undo</button>
+    </div>
+
+    <!-- Name dialog -->
+    <dialog id="nameDialog">
+      <form id="nameForm" method="dialog">
+        <h2>What should we call you?</h2>
+        <label
+          >Your name
+          <input name="userName" maxlength="20" autocomplete="given-name" />
+        </label>
+        <div class="dialog-actions">
+          <button type="button" id="cancelName">Cancel</button>
+          <button type="submit" class="primary">Save</button>
+        </div>
+      </form>
+    </dialog>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
