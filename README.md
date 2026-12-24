@@ -2,16 +2,19 @@
 
 Four web projects built by **Alicia** during the Datheon Full Stack Web Development Internship (Batch 01).
 
-| # | Project | Live demo |
-|---|---------|-----------|
-| 1 | [Developer Portfolio](#1-developer-portfolio) | [Visit](https://alicia-virreira-portfolio.vercel.app/) |
-| 2 | [TaskSprout](#2-tasksprout) | [Visit](https://tasksprout-xi.vercel.app/) |
-| 3 | [Nimbus](#3-nimbus) | [Visit](https://nimbus-weather-app-rho.vercel.app/) |
-| 4 | [Glacier](#4-glacier) | [Visit](https://glacier-store-lime.vercel.app/) |
+| # | Project | Project Name | Live demo |
+|---|---------|-----------|-----------|
+| 1 | [Personal Developer Portfolio & Project Showcase](#1-personal-developer-portfolio--project-showcase) | Developer Portfolio | [Visit](https://alicia-virreira-portfolio.vercel.app/) |
+| 2 | [Dynamic Task Manager & Productivity Tracker (CRUD)](#2-dynamic-task-manager--productivity-tracker-crud) | 	TaskSprout | [Visit](https://tasksprout-xi.vercel.app/) |
+| 3 | [Real-Time Weather Forecast & Climate Telemetry App](#3-real-time-weather-forecast--climate-telemetry-app) | 	Nimbus Weather App | [Visit](https://nimbus-weather-app-rho.vercel.app/) |
+| 4 | [E-Commerce Product Catalog & Interactive Shopping Cart](#4-e-commerce-product-catalog--interactive-shopping-cart) | Glacier Store | [Visit](https://glacier-store-lime.vercel.app/) |
 
 ---
 
-## 1. Developer Portfolio
+## 1. Personal Developer Portfolio & Project Showcase
+
+**App:** Developer Portfolio  
+**Tech stack:** Vue 3, Vite, Tailwind CSS, GSAP, Lenis, VueUse, Lucide icons
 
 ![Developer Portfolio](./screenshots/portfolio.png)
 
@@ -21,7 +24,10 @@ A responsive personal website that presents my profile, skills and projects.
 
 📁 [`01-personal-developer-portfolio`](./01-personal-developer-portfolio)
 
-## 2. TaskSprout
+## 2. Dynamic Task Manager & Productivity Tracker (CRUD)
+
+**App:** TaskSprout  
+**Tech stack:** JavaScript (ES modules), HTML, CSS, Vite, localStorage
 
 ![TaskSprout](./screenshots/tasksprout.png)
 
@@ -37,7 +43,10 @@ A task manager where every task grows as a plant in your garden.
 
 📁 [`02-task-manager-productivity-tracker`](./02-task-manager-productivity-tracker)
 
-## 3. Nimbus
+## 3. Real-Time Weather Forecast & Climate Telemetry App
+
+**App:** Nimbus  
+**Tech stack:** JavaScript (ES modules), HTML, CSS, Vite, OpenWeatherMap API
 
 ![Nimbus](./screenshots/nimbus.png)
 
@@ -53,7 +62,10 @@ A real-time weather app powered by the OpenWeatherMap API.
 
 📁 [`03-weather-climate-telemetry-app`](./03-weather-climate-telemetry-app)
 
-## 4. Glacier
+## 4. E-Commerce Product Catalog & Interactive Shopping Cart
+
+**App:** Glacier  
+**Tech stack:** React 19, Vite, CSS, FakeStoreAPI
 
 ![Glacier](./screenshots/glacier.png)
 
@@ -73,7 +85,12 @@ An e-commerce catalog with products from FakeStoreAPI.
 ## Run a project locally
 
 ```bash
-cd PROJECT_FOLDER   # the subfolder that contains package.json
+# Pick one project folder:
+# 01-personal-developer-portfolio
+# 02-task-manager-productivity-tracker/TaskSprout
+# 03-weather-climate-telemetry-app/nimbus
+# 04-ecommerce-product-catalog-cart/glacier-store
+cd PROJECT_FOLDER
 npm install
 npm run dev
 ```
