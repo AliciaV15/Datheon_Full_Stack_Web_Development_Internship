@@ -1,0 +1,110 @@
+@import "tailwindcss";
+@import "@fontsource-variable/space-grotesk";
+@import "@fontsource-variable/unbounded";
+
+/* Dark mode activates when the .dark class is applied to the <html> element */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Theme Colors */
+:root { --bg: #EFF8FF; --fg: #0D0303; --grid: rgb(13 3 3 / .07); --accent-text: #4D6B00; color-scheme: light; }
+.dark { --bg: #0D0303; --fg: #EFF8FF; --grid: rgb(187 239 31 / .08); --accent-text: #BBEF1F; color-scheme: dark; }
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-fg: var(--fg);
+  --color-accent: var(--accent-text);
+}
+
+@theme {
+  /* Color Palette */
+  --color-ice: #EFF8FF;
+  --color-lime: #BBEF1F;
+  --color-ink: #0D0303;
+  --color-neon: #FF0055;
+
+  /* Fonts */
+  --font-sans: "Space Grotesk Variable", system-ui, sans-serif;
+  --font-display: "Unbounded Variable", system-ui, sans-serif;
+
+  /* Reusable Animations */
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-drift: drift 14s ease-in-out infinite;
+  @keyframes float { 0%,100% { translate: 0 0 } 50% { translate: 0 -16px } }
+  @keyframes drift { 0%,100% { translate: 0 0 } 50% { translate: 40px -30px } }
+
+  --animate-ring: ring .6s ease-out;
+  @keyframes ring { from { transform: scale(.6); opacity: .9 } to { transform: scale(1.9); opacity: 0 } }
+
+  --animate-shimmer: shimmer 5s linear infinite;
+  @keyframes shimmer { to { background-position: 200% center } }
+
+    --animate-marquee: marquee 40s linear infinite;
+  @keyframes marquee { to { transform: translateX(-50%) } }
+
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
+    scrollbar-gutter: stable;
+    overflow-x: clip;
+  }
+  body { @apply bg-bg font-sans text-fg antialiased transition-colors duration-500 overflow-x-clip; }
+}
+
+/* Reusable Glass Effect: class="glass" */
+@utility glass {
+  background: linear-gradient(135deg, rgb(187 239 31 / .14), rgb(239 248 255 / .03));
+  backdrop-filter: blur(18px);
+  border: 1px solid rgb(187 239 31 / .28);
+  box-shadow: 0 24px 60px rgb(0 0 0 / .45), inset 0 1px 0 rgb(255 255 255 / .3);
+}
+
+@utility text-shimmer {
+  background-image: linear-gradient(90deg, var(--accent-text), var(--fg), var(--accent-text));
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Outline text; fills on hover */
+@utility text-outline {
+  -webkit-text-stroke: 2px var(--accent-text);
+  color: transparent;
+  transition: color 0.4s;
+  &:hover { color: var(--accent-text); }
+}
+
+/* Little chip become lime on hover */
+@utility chip {
+  display: inline-block;
+  padding: 0.5rem 0.9rem;
+  border-radius: 9999px;
+  font-size: 0.875rem;
+  border: 1px solid color-mix(in srgb, var(--fg) 18%, transparent);
+  background: color-mix(in srgb, var(--fg) 8%, transparent);
+  transition: transform 0.3s, background 0.3s, color 0.3s;
+  &:hover {
+    background: #BBEF1F;
+    color: #0D0303;
+    transform: translateY(-3px) scale(1.07);
+  }
+}
+
+@utility bg-grid {
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto !important; }
+  *, ::before, ::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
